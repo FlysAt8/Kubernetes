@@ -1,0 +1,36 @@
+﻿apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: user-service-access
+  namespace: twitter
+spec:
+  selector:
+    matchLabels:
+      app: user-service
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals:
+              - cluster.local/ns/twitter/sa/default
+      to:
+        - operation:
+            ports: ["9000"]
+    - to:
+        - operation:
+            ports: ["9000"]
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: content-service-access
+  namespace: twitter
+spec:
+  selector:
+    matchLabels:
+      app: content-service
+  action: ALLOW
+  rules:
+    - to:
+        - operation:
+            ports: ["9001"]

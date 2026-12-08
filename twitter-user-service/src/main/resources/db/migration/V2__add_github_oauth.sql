@@ -1,0 +1,6 @@
+ALTER TABLE users
+    ALTER COLUMN phone DROP NOT NULL,
+    ALTER COLUMN password DROP NOT NULL;
+
+ALTER TABLE users
+    ADD COLUMN github_id BIGINT UNIQUE;

@@ -1,0 +1,14 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: user-service-routing
+  namespace: twitter
+spec:
+  hosts:
+    - user-service.twitter.svc.cluster.local
+  http:
+    - route:
+        - destination:
+            host: user-service.twitter.svc.cluster.local
+            port:
+              number: 9000

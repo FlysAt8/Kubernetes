@@ -1,0 +1,23 @@
+﻿apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: twitter-mtls
+  namespace: twitter
+spec:
+  selector:
+    matchLabels:
+      app: user-service
+  mtls:
+    mode: PERMISSIVE
+---
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: content-mtls
+  namespace: twitter
+spec:
+  selector:
+    matchLabels:
+      app: content-service
+  mtls:
+    mode: PERMISSIVE
